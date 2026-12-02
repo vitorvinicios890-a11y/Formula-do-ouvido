@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fórmula do Ouvido | Aprenda a Tirar Qualquer Música no Violão</title>
+    <meta name="description" content="Pare de depender de cifras: aprenda a tirar qualquer música de ouvido no violão com o método prático de Vítor Santana.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#0B0B0D',
+                            900: '#121216',
+                            800: '#16161A',
+                            700: '#1F1F26',
+                        },
+                        brand: {
+                            amber: '#F59E0B',
+                            orange: '#EA580C',
+                        }
+                    },
+                    boxShadow: {
+                        'glow': '0 0 35px -5px rgba(245, 158, 11, 0.35)',
+                        'glow-sm': '0 0 20px -3px rgba(245, 158, 11, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #0B0B0D;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 45%, #EA580C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px -5px rgba(234, 88, 12, 0.55);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        .card-surface {
+            background: #16161A;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .card-surface-hover {
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .card-surface-hover:hover {
+            transform: translateY(-3px);
+            border-color: rgba(245, 158, 11, 0.35);
+        }
+        /* Studio portrait framing & color grading */
+        .instructor-portrait {
+            filter: contrast(1.06) saturate(1.08) brightness(1.02);
+            object-position: center 18%;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.98); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+            100% { transform: scale(0.98); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+        .animate-pulse-cta {
+            animation: pulse-ring 2.4s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-black pb-20 sm:pb-0">
+
+    <!-- Top Urgency / Bio Bar -->
+    <div class="bg-gradient-to-r from-amber-500/15 via-orange-600/20 to-amber-500/15 border-b border-amber-500/20 py-2.5 px-4 text-center">
+        <p class="text-xs sm:text-sm font-medium text-amber-200 flex items-center justify-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            <span>Vagas abertas com <strong>Bônus de Suporte + Grupo VIP</strong> por tempo limitado</span>
+        </p>
+    </div>
+
+    <!-- 1. HERO SECTION -->
+    <header class="relative pt-8 pb-14 sm:pt-14 sm:pb-20 px-4 sm:px-6 overflow-hidden">
+        <!-- Ambient Background Glow -->
+        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[340px] bg-amber-500/15 blur-[120px] rounded-full"></div>
+
+        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+            
+            <!-- Left Copy Column -->
+            <div class="lg:col-span-7 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-800 border border-amber-500/30 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-5">
+                    <i data-lucide="headphones" class="w-3.5 h-3.5"></i>
+                    <span>Método Fórmula do Ouvido</span>
+                </div>
+
+                <h1 class="font-display text-3xl sm:text-5xl font-extrabold leading-[1.12] tracking-tight text-white mb-5">
+                    Pare de depender de cifras: aprenda a tirar <span class="gradient-text">qualquer música de ouvido</span> no violão.
+                </h1>
+
+                <p class="text-base sm:text-lg text-zinc-300 leading-relaxed mb-7 max-w-2xl mx-auto lg:mx-0">
+                    O passo a passo prático para destravar sua percepção musical, acertar os acordes na hora e tocar com liberdade — <strong class="text-white">mesmo que você ache que não nasceu com "dom".</strong>
+                </p>
+
+                <!-- Mobile Portrait Card (Visible below headline on mobile for high conversion) -->
+                <div class="lg:hidden mb-7 flex justify-center">
+                    <div class="relative w-80 max-w-full">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-amber-500 to-orange-600 rounded-3xl blur opacity-40"></div>
+                        <div class="relative rounded-3xl overflow-hidden border-2 border-amber-500/40 bg-dark-800 shadow-2xl">
+                            <img 
+                                src="images/formula-do-ouvido.jpg" 
+                                alt="Fórmula do Ouvido - Curso de violão de ouvido com Vítor Santana" 
+                                class="w-full aspect-square object-cover"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/20 to-transparent"></div>
+                            <div class="absolute bottom-3 left-3 right-3 bg-dark-950/90 backdrop-blur-md border border-white/10 rounded-2xl p-3 text-left">
+                                <p class="font-display font-bold text-white text-sm">Vítor Santana</p>
+                                <p class="text-xs text-amber-400 font-medium flex items-center gap-1.5 mt-0.5">
+                                    <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                                    +7 anos de prática • Método 100% prático
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Primary CTA -->
+                <div class="flex flex-col items-center lg:items-start">
+                    <a href="https://pay.kiwify.com.br/ZSgz412" target="_top" rel="noopener noreferrer" 
+                       class="kiwify-cta btn-primary animate-pulse-cta w-full sm:w-auto inline-flex items-center justify-center gap-3 text-white font-display font-extrabold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-glow text-center">
+                        <span>QUERO APRENDER A TOCAR DE OUVIDO</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5 shrink-0"></i>
+                    </a>
+
+                    <div class="mt-3.5 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1 text-xs text-zinc-400">
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-400"></i>
+                            Acesso imediato
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                            Garantia de 7 dias
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="smartphone" class="w-3.5 h-3.5 text-amber-400"></i>
+                            Assista no celular ou PC
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Portrait Column (Desktop) -->
+            <div class="hidden lg:flex lg:col-span-5 justify-end">
+                <div class="relative w-full max-w-sm">
+                    <div class="absolute -inset-1.5 bg-gradient-to-tr from-amber-500 to-orange-600 rounded-[2rem] blur-md opacity-45"></div>
+                    <div class="relative rounded-[2rem] overflow-hidden border-2 border-amber-500/40 bg-dark-800 shadow-2xl">
+                        <img 
+                            src="images/formula-do-ouvido.jpg" 
+                            alt="Fórmula do Ouvido - Curso de violão de ouvido com Vítor Santana" 
+                            class="w-full aspect-square object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4 bg-dark-950/90 backdrop-blur-md border border-amber-500/30 rounded-2xl p-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-display font-bold text-white text-base">Vítor Santana</p>
+                                    <p class="text-xs text-amber-400 font-semibold mt-0.5">+7 anos de prática • Método 100% prático</p>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                                    <i data-lucide="music" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- 2. SEÇÃO DE IDENTIFICAÇÃO / DOR -->
+    <section class="py-14 sm:py-20 px-4 sm:px-6 bg-dark-900/70 border-y border-white/5">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Realidade de quem toca</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white mt-2">
+                    Você se identifica com alguma dessas situações?
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                <!-- Dor 1 -->
+                <div class="card-surface rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-red-500/10 border border-red-500/25 flex items-center justify-center text-red-400 shrink-0 mt-0.5">
+                        <i data-lucide="file-x-2" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-white text-base sm:text-lg">Trava quando fecha a cifra</h3>
+                        <p class="text-sm text-zinc-400 mt-1 leading-relaxed">
+                            Sem a tela do celular na frente, você esquece as trocas e não consegue acompanhar uma roda de amigos ou culto.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Dor 2 -->
+                <div class="card-surface rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-red-500/10 border border-red-500/25 flex items-center justify-center text-red-400 shrink-0 mt-0.5">
+                        <i data-lucide="help-circle" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-white text-base sm:text-lg">Chuta acordes no escuro</h3>
+                        <p class="text-sm text-zinc-400 mt-1 leading-relaxed">
+                            Você ouve a música tocar, mas fica testando acorde por acorde sem saber qual é o próximo caminho natural.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Dor 3 -->
+                <div class="card-surface rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-red-500/10 border border-red-500/25 flex items-center justify-center text-red-400 shrink-0 mt-0.5">
+                        <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-white text-base sm:text-lg">Cansado de teoria chata</h3>
+                        <p class="text-sm text-zinc-400 mt-1 leading-relaxed">
+                            Já tentou estudar regras complicadas que só confundem a cabeça e na hora de pegar o violão nada funciona.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Dor 4 -->
+                <div class="card-surface rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-red-500/10 border border-red-500/25 flex items-center justify-center text-red-400 shrink-0 mt-0.5">
+                        <i data-lucide="ear-off" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-white text-base sm:text-lg">Acha que não tem "dom"</h3>
+                        <p class="text-sm text-zinc-400 mt-1 leading-relaxed">
+                            Vê outras pessoas tirando músicas na hora e pensa que isso é talento de nascença — quando na verdade é treino direcionado.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center bg-dark-800/90 border border-amber-500/25 rounded-2xl p-5 max-w-2xl mx-auto">
+                <p class="text-sm sm:text-base text-zinc-200 font-medium">
+                    <span class="text-amber-400 font-bold">A verdade:</span> Tocar de ouvido não é mágica. É reconhecer padrões que se repetem em <span class="text-white font-bold">90% das músicas</span>.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. A SOLUÇÃO / O MÉTODO (3 PILARES) -->
+    <section class="py-14 sm:py-20 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Como funciona na prática</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white mt-2">
+                    A <span class="gradient-text">Fórmula do Ouvido</span> em 3 Pilares Simples
+                </h2>
+                <p class="text-sm sm:text-base text-zinc-400 mt-3">
+                    Sem enrolação acadêmica. Você aprende direto no braço do violão, passo a passo.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Pilar 1 -->
+                <div class="card-surface card-surface-hover rounded-3xl p-6 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-display font-extrabold flex items-center justify-center text-lg">1</span>
+                        <i data-lucide="target" class="w-6 h-6 text-amber-400/80"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-white text-xl mb-2.5">Reconhecer o Tom Rápido</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Aprenda a encontrar a nota "casa" de qualquer música nos primeiros segundos, sem ficar testando o braço inteiro do violão.
+                    </p>
+                </div>
+
+                <!-- Pilar 2 -->
+                <div class="card-surface card-surface-hover rounded-3xl p-6 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-display font-extrabold flex items-center justify-center text-lg">2</span>
+                        <i data-lucide="layers" class="w-6 h-6 text-amber-400/80"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-white text-xl mb-2.5">Campo Harmônico na Prática</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Entenda visualmente no braço do violão quais acordes pertencem àquela música — sem precisar decorar tabelas chatas.
+                    </p>
+                </div>
+
+                <!-- Pilar 3 -->
+                <div class="card-surface card-surface-hover rounded-3xl p-6 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-display font-extrabold flex items-center justify-center text-lg">3</span>
+                        <i data-lucide="ear" class="w-6 h-6 text-amber-400/80"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-white text-xl mb-2.5">Antecipar os Acordes</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Treine seu ouvido para sentir a "tensão" e a "resolução" da música, sabendo exatamente quando vai mudar e para qual acorde ir.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. O QUE VOCÊ RECEBE POR DENTRO -->
+    <section class="py-14 sm:py-20 px-4 sm:px-6 bg-dark-900/70 border-y border-white/5">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-11">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Conteúdo Completo + Bônus</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white mt-2">
+                    Tudo que você recebe ao entrar hoje
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Item 1 -->
+                <div class="card-surface card-surface-hover rounded-2xl p-6 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+                        <i data-lucide="play-circle" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Passo a Passo</span>
+                        <h3 class="font-display font-bold text-white text-lg mt-0.5">+40 Aulas em Vídeo</h3>
+                        <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                            Aulas diretas ao ponto, filmadas com clareza nas mãos para você assistir, aplicar no violão e evoluir rápido.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="card-surface card-surface-hover rounded-2xl p-6 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+                        <i data-lucide="file-text" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Material Visual</span>
+                        <h3 class="font-display font-bold text-white text-lg mt-0.5">18 Apostilas em PDF</h3>
+                        <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                            Guias de apoio ilustrados com mapas de acordes e exercícios práticos para consulta rápida no celular ou impresso.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="card-surface card-surface-hover rounded-2xl p-6 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+                        <i data-lucide="message-square-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Bônus #1</span>
+                        <h3 class="font-display font-bold text-white text-lg mt-0.5">3 Meses de Suporte Direto</h3>
+                        <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                            Travou em alguma música ou exercício? Você terá acompanhamento direto para tirar suas dúvidas e não parar no meio do caminho.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="card-surface card-surface-hover rounded-2xl p-6 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Bônus #2</span>
+                        <h3 class="font-display font-bold text-white text-lg mt-0.5">Grupo VIP no WhatsApp</h3>
+                        <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                            Comunidade exclusiva de alunos para trocar experiências, mandar vídeos tocando e manter a motivação lá em cima.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SOBRE O MENTOR (VÍTOR SANTANA) -->
+    <section class="py-14 sm:py-20 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="card-surface rounded-3xl p-6 sm:p-10 border border-amber-500/20 relative overflow-hidden">
+                <div class="pointer-events-none absolute -right-20 -bottom-20 w-72 h-72 bg-amber-500/10 blur-3xl rounded-full"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative z-10">
+                    <!-- Mentor Photo -->
+                    <div class="md:col-span-5 flex justify-center">
+                        <div class="relative w-56 sm:w-64 md:w-full">
+                            <div class="absolute -inset-1 bg-gradient-to-b from-amber-500 to-orange-600 rounded-2xl blur opacity-35"></div>
+                            <img 
+                                src="images/vitor-santana.jpg" 
+                                alt="Mentor Vítor Santana" 
+                                class="relative w-full h-72 sm:h-80 object-cover rounded-2xl border border-amber-500/40 shadow-xl instructor-portrait"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Mentor Story -->
+                    <div class="md:col-span-7 text-center md:text-left">
+                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-400 mb-2">Quem será seu mentor</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-4">
+                            Prazer, eu sou o Vítor Santana
+                        </h2>
+                        <div class="space-y-3.5 text-sm sm:text-base text-zinc-300 leading-relaxed">
+                            <p>
+                                Nos últimos <strong class="text-white">7 anos tocando violão na prática</strong>, eu percebi que a maioria das pessoas fica presa durante anos em pastas de cifras — e quando alguém pede uma música de surpresa, elas travam.
+                            </p>
+                            <p>
+                                Eu desenvolvi meu ouvido na prática, tocando sem depender de papel, e organizei exatamente os atalhos, padrões e exercícios que funcionam de verdade dentro da <strong class="text-amber-400">Fórmula do Ouvido</strong>.
+                            </p>
+                            <p>
+                                Meu objetivo é encurtar o seu caminho para você pegar o violão, ouvir qualquer música e ter segurança para acompanhar na hora.
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap justify-center md:justify-start gap-6">
+                            <div>
+                                <p class="font-display font-extrabold text-xl text-amber-400">+7 Anos</p>
+                                <p class="text-xs text-zinc-400">De experiência prática</p>
+                            </div>
+                            <div>
+                                <p class="font-display font-extrabold text-xl text-amber-400">+40 Aulas</p>
+                                <p class="text-xs text-zinc-400">Direto ao ponto</p>
+                            </div>
+                            <div>
+                                <p class="font-display font-extrabold text-xl text-amber-400">100% Prático</p>
+                                <p class="text-xs text-zinc-400">Sem enrolação teórica</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. GARANTIA E OFERTA FINAL -->
+    <section id="oferta" class="py-14 sm:py-20 px-4 sm:px-6 bg-dark-900/80 border-t border-white/5">
+        <div class="max-w-3xl mx-auto">
+            
+            <!-- Garantia Box -->
+            <div class="card-surface rounded-3xl p-6 sm:p-8 mb-8 border border-emerald-500/25 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+                <div class="w-20 h-20 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex flex-col items-center justify-center text-emerald-400 shrink-0">
+                    <i data-lucide="shield-check" class="w-9 h-9"></i>
+                    <span class="text-[10px] font-extrabold uppercase mt-1">7 Dias</span>
+                </div>
+                <div>
+                    <h3 class="font-display font-extrabold text-white text-xl">Risco Zero: Garantia Incondicional de 7 Dias</h3>
+                    <p class="text-sm text-zinc-300 mt-1.5 leading-relaxed">
+                        Entre, assista às aulas, baixe as apostilas e teste o método. Se por qualquer motivo você achar que não é para você, basta pedir o reembolso dentro de 7 dias e devolvemos <strong>100% do seu dinheiro</strong>. Sem perguntas.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Final Checkout Box -->
+            <div class="relative rounded-3xl p-1 bg-gradient-to-b from-amber-500 via-orange-600 to-amber-500/30 shadow-glow">
+                <div class="bg-dark-950 rounded-[1.4rem] p-6 sm:p-10 text-center">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-bold uppercase tracking-wider mb-4">
+                        <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+                        Acesso Completo + Bônus
+                    </span>
+
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white mb-3">
+                        Comece hoje a destravar seu ouvido no violão
+                    </h2>
+                    <p class="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto mb-7">
+                        Garanta sua vaga agora com acesso imediato à plataforma completa e todos os bônus liberados.
+                    </p>
+
+                    <!-- Checklist Summary -->
+                    <ul class="text-left max-w-md mx-auto space-y-3 mb-8 text-sm text-zinc-200">
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400 shrink-0"></i>
+                            <span>Curso Completo <strong>Fórmula do Ouvido (+40 Aulas)</strong></span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400 shrink-0"></i>
+                            <span><strong>18 Apostilas em PDF</strong> para consulta rápida</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                            <span><strong>Bônus:</strong> 3 Meses de Suporte Direto</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                            <span><strong>Bônus:</strong> Grupo Exclusivo de Alunos no WhatsApp</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                            <span>Garantia Incondicional de <strong>7 Dias</strong></span>
+                        </li>
+                    </ul>
+
+                    <!-- Final CTA Button -->
+                    <a href="https://pay.kiwify.com.br/ZSgz412" target="_top" rel="noopener noreferrer" 
+                       class="kiwify-cta btn-primary animate-pulse-cta w-full sm:w-auto inline-flex items-center justify-center gap-3 text-white font-display font-extrabold text-base sm:text-xl px-10 py-5 rounded-2xl shadow-glow">
+                        <span>GARANTIR MINHA VAGA AGORA</span>
+                        <i data-lucide="arrow-right" class="w-6 h-6 shrink-0"></i>
+                    </a>
+
+                    <div class="mt-4 flex items-center justify-center gap-4 text-xs text-zinc-400">
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-400"></i>
+                            Compra 100% Segura via Kiwify
+                        </span>
+                        <span>•</span>
+                        <span>Pix ou Cartão</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 7. FAQ (PERGUNTAS FREQUENTES) -->
+    <section class="py-14 sm:py-20 px-4 sm:px-6">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Tire suas dúvidas</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-2">
+                    Perguntas Frequentes
+                </h2>
+            </div>
+
+            <div class="space-y-3" id="faq-container">
+                <!-- FAQ 1 -->
+                <div class="card-surface rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-white text-sm sm:text-base">
+                        <span>Preciso saber teoria musical para fazer o curso?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-amber-400 transition-transform duration-200 shrink-0"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
+                        Não! O método foi criado justamente para quem não quer ficar preso em teoria complicada. Você vai entender apenas o essencial aplicado direto no braço do violão, de forma visual e prática.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="card-surface rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-white text-sm sm:text-base">
+                        <span>Serve para quem está começando do zero?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-amber-400 transition-transform duration-200 shrink-0"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
+                        Sim. Se você já sabe fazer os acordes básicos ou está dando os primeiros passos no violão, começar treinando o ouvido desde cedo vai evitar que você crie o vício de depender de cifras.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="card-surface rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-white text-sm sm:text-base">
+                        <span>Por onde recebo o acesso às aulas e apostilas?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-amber-400 transition-transform duration-200 shrink-0"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
+                        Assim que a inscrição for confirmada na Kiwify, você recebe imediatamente no seu e-mail o link da área de membros com todas as +40 aulas em vídeo e as 18 apostilas em PDF prontas para baixar.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="card-surface rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-white text-sm sm:text-base">
+                        <span>Como funciona o suporte e o grupo exclusivo?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-amber-400 transition-transform duration-200 shrink-0"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
+                        Logo na primeira aula dentro da plataforma você encontra o botão direto para entrar no Grupo VIP de Alunos no WhatsApp e acionar os seus 3 meses de suporte para tirar dúvidas.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer class="py-10 px-4 sm:px-6 border-t border-white/10 text-center text-xs text-zinc-500">
+        <div class="max-w-4xl mx-auto space-y-3">
+            <p class="font-display font-bold text-zinc-300 text-sm">Fórmula do Ouvido • Vítor Santana</p>
+            <p>Todos os direitos reservados. Resultados dependem da sua prática e dedicação.</p>
+            <p>Pagamento processado com segurança pela plataforma Kiwify.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Mobile Bottom CTA Bar -->
+    <div id="mobile-sticky-cta" class="fixed bottom-0 left-0 right-0 z-50 sm:hidden bg-dark-950/95 backdrop-blur-md border-t border-amber-500/30 p-3 transition-transform duration-300 translate-y-full">
+        <a href="https://pay.kiwify.com.br/ZSgz412" target="_top" rel="noopener noreferrer"
+           class="kiwify-cta btn-primary w-full flex items-center justify-center gap-2 text-white font-display font-extrabold text-sm py-3.5 px-4 rounded-xl shadow-glow-sm">
+            <span>QUERO TOCAR DE OUVIDO</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Force external checkout navigation across sandboxed previews & mobile browsers
+        document.querySelectorAll('.kiwify-cta').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const url = link.getAttribute('href');
+                try {
+                    if (window.top && window.top !== window.self) {
+                        e.preventDefault();
+                        window.top.location.href = url;
+                    }
+                } catch (err) {
+                    window.open(url, '_blank', 'noopener,noreferrer');
+                }
+            });
+        });
+
+        // Interactive FAQ Accordion
+        document.querySelectorAll('.faq-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('svg');
+                const isOpen = !content.classList.contains('hidden');
+
+                // Close all others for clean mobile experience
+                document.querySelectorAll('.faq-content').forEach(el => el.classList.add('hidden'));
+                document.querySelectorAll('.faq-btn svg').forEach(svg => svg.style.transform = 'rotate(0deg)');
+
+                if (!isOpen) {
+                    content.classList.remove('hidden');
+                    if (icon) icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // Show sticky mobile CTA after scrolling past the hero button
+        const stickyCta = document.getElementById('mobile-sticky-cta');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 520) {
+                stickyCta.classList.remove('translate-y-full');
+            } else {
+                stickyCta.classList.add('translate-y-full');
+            }
+        }, { passive: true });
+    </script>
+</body>
+</html>
+
