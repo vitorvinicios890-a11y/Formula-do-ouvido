@@ -386,6 +386,9 @@ h1,h2,h3,p,li,summary{overflow-wrap:break-word}
 .buy-step p,.buy-step strong{font-size:14.5px}
 footer{font-size:13px;padding:28px 0 100px}
 @media(max-width:600px){
+  .nav{gap:10px;width:min(1080px,94%)}
+  .logo{flex:1 1 auto;min-width:0}
+  .nav-cta{flex:0 0 auto;padding:10px 14px}
   section{padding:40px 0}
   .hero{padding:28px 0 44px}
   .hero h1{font-size:2rem;margin:12px 0 10px}
@@ -464,11 +467,6 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&
       <p>6 partes, em ordem, do começo até tocar de ouvido. Toque numa parte para ver as aulas.</p>
     </div>
     <div class="modules" id="modulesList"></div>
-    <div class="center-cta">
-      <p style="color:var(--gold);font-weight:900;font-family:Montserrat;font-size:13px;letter-spacing:.08em">✓ TODOS OS MÓDULOS COM ACESSO VITALÍCIO</p>
-      <a class="btn" href="https://pay.kiwify.com.br/ZSgz412" target="_blank" rel="noopener"><small>Clique aqui para</small><strong>Se inscrever →</strong></a>
-      <p class="hint">De R$ 197,00 por R$ 99,00 à vista ou parcelado no cartão no checkout</p>
-    </div>
   </div>
 </section>
 
@@ -485,12 +483,6 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&
       <article class="fy"><div class="n">02</div><div class="ok"><i>✓</i></div><h3>Toca na <span>igreja ou com amigos</span></h3><p>Precisa acompanhar quem canta e mudar o tom na hora.</p></article>
       <article class="fy"><div class="n">03</div><div class="ok"><i>✓</i></div><h3>Acha que <span>não tem dom</span></h3><p>Ouvido se treina. Não é dom, é prática.</p></article>
       
-    </div>
-    <div class="center-cta">
-      <h3 style="font-size:clamp(1.5rem,3vw,2.2rem);margin:0 0 10px;text-transform:uppercase">Você não precisa decorar mil cifras.<br><span class="gold-text">Precisa treinar o ouvido.</span></h3>
-      <p style="color:var(--muted);margin:0 0 22px">✓ 47 aulas • 21 PDFs • Acesso vitalício</p>
-      <a class="btn" href="https://pay.kiwify.com.br/ZSgz412" target="_blank" rel="noopener"><small>Quero garantir meu</small><strong>Fórmula do Ouvido →</strong></a>
-      <p class="hint">De R$ 197,00 por R$ 99,00 à vista ou parcelado no cartão</p>
     </div>
   </div>
 </section>
@@ -642,15 +634,17 @@ MODULES.forEach(function(m, idx){
   var lessonsHtml = "";
   m.lessons.forEach(function(l){
     var parts = l.split("|");
+    var isGuia = parts[0].indexOf("Guia Bônus") === 0;
     var num = startAula < 10 ? "0"+startAula : ""+startAula;
-    lessonsHtml += '<div class="lesson"><b>AULA '+num+'</b><span>'+parts[0]+'</span>'+(parts[1]?'<span class="tag">'+parts[1]+'</span>':'')+'</div>';
-    startAula++;
+    var label = isGuia ? "BÔNUS" : "AULA "+num;
+    lessonsHtml += '<div class="lesson"><b>'+label+'</b><span>'+parts[0]+'</span>'+(parts[1]?'<span class="tag">'+parts[1]+'</span>':'')+'</div>';
+    if(!isGuia) startAula++;
   });
   html += '<div class="module'+(idx===0?' open':'')+'">'
     + '<button class="module-head" type="button" aria-expanded="'+(idx===0?'true':'false')+'">'
     + '<span class="mod-badge">MÓDULO<b>'+m.n+'</b></span>'
     + '<span><h3>'+m.title+'</h3><p>'+m.desc+'</p></span>'
-    + '<span class="mod-meta"><span class="aulas-count">'+m.lessons.length+(m.lessons.length===1?' aula':' aulas')+'</span><span class="chevron">+</span></span>'
+    + '<span class="mod-meta"><span class="aulas-count">'+(m.n==="06"?'1 aula + guia':m.lessons.length+(m.lessons.length===1?' aula':' aulas'))+'</span><span class="chevron">+</span></span>'
     + '</button><div class="lessons">'+lessonsHtml+'</div></div>';
 });
 document.getElementById('modulesList').innerHTML = html;
