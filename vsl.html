@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fórmula do Ouvido — Violão de ouvido não é dom, é método</title>
+<meta name="description" content="Aprenda a tocar violão de ouvido com método. 47 aulas em 6 módulos, do zero até tirar música de ouvido.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 16px 32px}
+  .topo{max-width:520px;text-align:center;margin-bottom:16px}
+  .topo h1{font-size:clamp(22px,6vw,30px);line-height:1.25;font-weight:800}
+  .topo h1 .dourado{color:#d4af37}
+  .topo p{margin-top:8px;color:#bbb;font-size:15px;line-height:1.45}
+  .player-wrap{position:relative;width:min(92vw,420px);aspect-ratio:9/16;max-height:72vh;border-radius:18px;overflow:hidden;background:#111;border:1px solid rgba(212,175,55,.45);box-shadow:0 18px 50px rgba(0,0,0,.7)}
+  video{width:100%;height:100%;object-fit:cover;display:block}
+  .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.38);cursor:pointer;transition:opacity .25s}
+  .overlay.oculto{opacity:0;pointer-events:none}
+  .botao-play{width:84px;height:84px;border-radius:50%;background:#d4af37;display:flex;align-items:center;justify-content:center;animation:pulso 1.6s ease-in-out infinite}
+  .botao-play svg{width:36px;height:36px;fill:#000;margin-left:5px}
+  @keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+  .overlay span{font-weight:700;font-size:16px;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+  .barra{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.22)}
+  .barra .progresso{height:100%;width:0;background:#d4af37;transition:width .25s linear}
+  .som{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;display:none}
+  .cta{margin-top:20px;width:min(92vw,420px);text-align:center}
+  .cta a{display:block;background:#22c55e;color:#04150a;text-decoration:none;font-weight:900;font-size:19px;padding:18px 16px;border-radius:14px;box-shadow:0 10px 28px rgba(34,197,94,.35);animation:pulso 1.8s ease-in-out infinite}
+  .cta .preco{margin-top:12px;color:#ddd;font-size:15px}
+  .cta .preco s{color:#888}
+  .cta .preco strong{color:#d4af37;font-size:18px}
+  .selos{margin-top:14px;color:#999;font-size:13.5px;font-weight:600}
+  footer{margin-top:26px;color:#555;font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+  <div class="topo">
+    <h1>Violão de ouvido <span class="dourado">não é dom</span>: é método</h1>
+    <p>Assista ao vídeo e veja como tocar suas músicas favoritas com poucos acordes</p>
+  </div>
+
+  <div class="player-wrap" id="playerWrap">
+    <video id="video" src="video.mp4" poster="capa.jpg" playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>
+    <div class="overlay" id="overlay">
+      <div class="botao-play">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <span>Toque para assistir</span>
+    </div>
+    <button class="som" id="btnSom" type="button">🔊 Ativar som</button>
+    <div class="barra"><div class="progresso" id="progresso"></div></div>
+  </div>
+
+  <div class="cta">
+    <a href="https://pay.kiwify.com.br/ZSgz412" target="_blank" rel="noopener">QUERO TOCAR DE OUVIDO →</a>
+    <p class="preco">Combo completo: <s>de R$ 197</s> por <strong>R$ 99</strong> ou 12x de R$ 10,24 • acesso vitalício</p>
+    <p class="selos">🛡️ Garantia de 7 dias &nbsp;•&nbsp; 🔒 Pagamento seguro &nbsp;•&nbsp; 🎸 47 aulas + apostilas</p>
+  </div>
+
+  <footer>Fórmula do Ouvido • Vitor Santana</footer>
+
+<script>
+  var video = document.getElementById('video');
+  var overlay = document.getElementById('overlay');
+  var progresso = document.getElementById('progresso');
+  var btnSom = document.getElementById('btnSom');
+  var maiorTempo = 0;
+
+  overlay.addEventListener('click', function(){
+    overlay.classList.add('oculto');
+    video.muted = false;
+    video.play();
+  });
+
+  video.addEventListener('click', function(){
+    if (video.paused) { video.play(); overlay.classList.add('oculto'); }
+    else { video.pause(); overlay.classList.remove('oculto'); }
+  });
+
+  video.addEventListener('timeupdate', function(){
+    if (video.currentTime > maiorTempo) maiorTempo = video.currentTime;
+    if (video.duration) progresso.style.width = (video.currentTime / video.duration * 100) + '%';
+  });
+
+  // Impede avançar além do ponto já assistido (padrão dos players de VSL)
+  video.addEventListener('seeking', function(){
+    if (video.currentTime > maiorTempo + 0.5) video.currentTime = maiorTempo;
+  });
+
+  video.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+
+  btnSom.addEventListener('click', function(e){
+    e.stopPropagation();
+    video.muted = false;
+    btnSom.style.display = 'none';
+  });
+</script>
+</body>
+</html>
