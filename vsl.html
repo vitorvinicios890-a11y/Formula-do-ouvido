@@ -24,13 +24,14 @@
   .barra{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.22)}
   .barra .progresso{height:100%;width:0;background:#d4af37;transition:width .25s linear}
   .som{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;display:none}
-  .cta{margin-top:20px;width:min(92vw,420px);text-align:center}
+  .cta{margin-top:20px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .6s,transform .6s,visibility .6s;width:min(92vw,420px);text-align:center}
   .cta a{display:block;background:#22c55e;color:#04150a;text-decoration:none;font-weight:900;font-size:19px;padding:18px 16px;border-radius:14px;box-shadow:0 10px 28px rgba(34,197,94,.35);animation:pulso 1.8s ease-in-out infinite}
   .cta .preco{margin-top:12px;color:#ddd;font-size:15px}
   .cta .preco s{color:#888}
   .cta .preco strong{color:#d4af37;font-size:18px}
   .selos{margin-top:14px;color:#999;font-size:13.5px;font-weight:600}
   footer{margin-top:26px;color:#555;font-size:12px;text-align:center}
+  .cta.visivel{opacity:1;visibility:visible;transform:none}
 </style>
 </head>
 <body>
@@ -51,7 +52,7 @@
     <div class="barra"><div class="progresso" id="progresso"></div></div>
   </div>
 
-  <div class="cta">
+  <div class="cta" id="cta">
     <a href="https://pay.kiwify.com.br/ZSgz412" target="_blank" rel="noopener">QUERO TOCAR DE OUVIDO →</a>
     <p class="preco">Combo completo: <s>de R$ 197</s> por <strong>R$ 99</strong> ou 12x de R$ 10,24 • acesso vitalício</p>
     <p class="selos">🛡️ Garantia de 7 dias &nbsp;•&nbsp; 🔒 Pagamento seguro &nbsp;•&nbsp; 🎸 47 aulas + apostilas</p>
@@ -77,8 +78,11 @@
     else { video.pause(); overlay.classList.remove('oculto'); }
   });
 
+  var cta = document.getElementById('cta');
+  var ctaMostrado = false;
   video.addEventListener('timeupdate', function(){
     if (video.currentTime > maiorTempo) maiorTempo = video.currentTime;
+    if (!ctaMostrado && video.currentTime >= 170) { ctaMostrado = true; cta.classList.add('visivel'); }
     if (video.duration) progresso.style.width = (video.currentTime / video.duration * 100) + '%';
   });
 
