@@ -406,6 +406,19 @@ footer{font-size:13px;padding:28px 0 100px}
   .hero-cta-row .btn-outline{font-size:12px}
 }
 
+
+/* FIRULINHAS: movimento leve */
+@keyframes pulso-btn{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.btn{animation:pulso-btn 1.9s ease-in-out infinite}
+.btn:hover{animation-play-state:paused}
+@keyframes brilho{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.gold-text{background:linear-gradient(100deg,#fff3b0 0%,#ffd83d 35%,#fff8d6 50%,#ff9e00 65%,#fff3b0 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 4.5s linear infinite}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visivel{opacity:1;transform:none}
+.module,.fy{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.module:hover,.fy:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(255,180,0,.14);border-color:rgba(255,200,30,.45)}
+.chevron{transition:transform .35s ease}
+@media(prefers-reduced-motion:reduce){.btn,.gold-text{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -708,6 +721,20 @@ function onScroll(){var h=document.documentElement;var pct=(h.scrollTop+window.i
 window.addEventListener('scroll',onScroll,{passive:true});
 setTimeout(function(){if(window.fbq)fbq('trackCustom','Ficou30s');},30000);
 document.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]').forEach(function(a){a.addEventListener('click',function(){if(window.fbq)fbq('trackCustom','ClicouWhatsApp');});});
+})();
+</script>
+
+<script>
+(function(){
+  var alvos=document.querySelectorAll('section, .module, .fy');
+  if(!('IntersectionObserver' in window)){return;}
+  alvos.forEach(function(el){el.classList.add('reveal');});
+  var io=new IntersectionObserver(function(entradas){
+    entradas.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('visivel');io.unobserve(e.target);}
+    });
+  },{threshold:0.08});
+  alvos.forEach(function(el){io.observe(el);});
 })();
 </script>
 </body>
