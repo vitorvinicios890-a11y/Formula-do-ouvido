@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fórmula do Ouvido — Violão de ouvido não é dom, é método</title>
 <meta name="description" content="Aprenda a tocar violão de ouvido com método. 47 aulas em 6 módulos, do zero até tirar música de ouvido.">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','4627829534133423');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Formula do Ouvido VSL',value:99.00,currency:'BRL'});
+</script>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{background:radial-gradient(ellipse 90% 55% at 50% 0%, #2a2110 0%, #14100a 45%, #000 100%);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -93,8 +99,21 @@
 
   var cta = document.getElementById('cta');
   var ctaMostrado = false;
+  var marcasVideo = {};
+  video.addEventListener('play', function(){
+    if (!marcasVideo.play && window.fbq) { marcasVideo.play = true; fbq('trackCustom','VideoPlay'); }
+  });
+  document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(function(a){
+    a.addEventListener('click', function(){ if (window.fbq) fbq('track','InitiateCheckout',{value:99.00,currency:'BRL'}); });
+  });
   video.addEventListener('timeupdate', function(){
     if (video.currentTime > maiorTempo) maiorTempo = video.currentTime;
+    if (video.duration && window.fbq) {
+      var pct = video.currentTime / video.duration * 100;
+      [25,50,75,90].forEach(function(m){
+        if (pct >= m && !marcasVideo[m]) { marcasVideo[m] = true; fbq('trackCustom','Video'+m); }
+      });
+    }
     if (!ctaMostrado && video.currentTime >= 121) { ctaMostrado = true; cta.classList.add('visivel'); setTimeout(function(){ cta.scrollIntoView({behavior:'smooth', block:'center'}); }, 350); }
     if (video.duration) progresso.style.width = (video.currentTime / video.duration * 100) + '%';
   });
