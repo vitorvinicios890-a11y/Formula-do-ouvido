@@ -114,7 +114,7 @@ fbq('track','ViewContent',{content_name:'Formula do Ouvido VSL',value:99.00,curr
         if (pct >= m && !marcasVideo[m]) { marcasVideo[m] = true; fbq('trackCustom','Video'+m); }
       });
     }
-    if (!ctaMostrado && video.currentTime >= 121) { ctaMostrado = true; cta.classList.add('visivel'); setTimeout(function(){ cta.scrollIntoView({behavior:'smooth', block:'center'}); }, 350); }
+    if (!ctaMostrado && video.currentTime >= 90) { ctaMostrado = true; cta.classList.add('visivel'); setTimeout(function(){ cta.scrollIntoView({behavior:'smooth', block:'center'}); }, 350); }
     if (video.duration) progresso.style.width = (video.currentTime / video.duration * 100) + '%';
   });
 
