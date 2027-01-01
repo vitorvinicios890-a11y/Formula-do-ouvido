@@ -419,6 +419,7 @@ footer{font-size:13px;padding:28px 0 100px}
 .module:hover,.fy:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(255,180,0,.14);border-color:rgba(255,200,30,.45)}
 .chevron{transition:transform .35s ease}
 @media(prefers-reduced-motion:reduce){.btn,.gold-text{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+@media(min-width:901px){.hero-grid{grid-template-columns:1fr;text-align:center}.hero p.lead{margin-left:auto;margin-right:auto}.hero-cta-row{justify-content:center}}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -482,7 +483,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&
   (function(){
     var v=document.getElementById('vslVideo'),o=document.getElementById('vslOverlay');
     o.addEventListener('click',function(){o.style.display='none';v.muted=false;v.play();});
-    v.addEventListener('click',function(){if(v.paused){v.play();o.style.display='none';}else{v.pause();o.style.display='flex';}});
+    v.addEventListener('click',function(){if(v.paused){v.play();o.style.display='none';}else{v.pause();o.style.display='flex';}});var marcas={};v.addEventListener('play',function(){if(!marcas.play&&window.fbq){marcas.play=true;fbq('trackCustom','VideoPlay');}});v.addEventListener('timeupdate',function(){if(v.duration&&window.fbq){var pct=v.currentTime/v.duration*100;[25,50,75,90].forEach(function(m){if(pct>=m&&!marcas[m]){marcas[m]=true;fbq('trackCustom','Video'+m);}});}});
   })();
 </script>
 
