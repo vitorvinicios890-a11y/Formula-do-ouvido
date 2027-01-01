@@ -43,6 +43,7 @@ fbq('track','ViewContent',{content_name:'Formula do Ouvido VSL',value:99.00,curr
   .sobre img{display:block;width:190px;height:190px;object-fit:cover;border-radius:50%;margin:0 auto 26px;border:2px solid rgba(212,175,55,.55)}
   .sobre p{color:#e8e8e8;font-size:16.5px;line-height:1.55;margin-bottom:16px}
   .sobre p strong{color:#fff}
+@keyframes flutuar{from{transform:translateY(0)}to{transform:translateY(-8px)}}
 </style>
 </head>
 <body>
@@ -80,9 +81,9 @@ fbq('track','ViewContent',{content_name:'Formula do Ouvido VSL',value:99.00,curr
   <section style="max-width:520px;margin:28px auto 0;padding:0 16px;text-align:center">
     <h2 style="font-size:20px;margin:0 0 14px">Quem já aprendeu comigo</h2>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
-      <figure style="margin:0"><img src="depo1.jpg" alt="Depoimento de Sthefany" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:fill;border-radius:12px;display:block"><figcaption style="font-size:13px;font-weight:700;margin-top:6px">Sthefany</figcaption></figure>
-      <figure style="margin:0"><img src="depo2.jpg" alt="Depoimento de Vitória" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:fill;border-radius:12px;display:block"><figcaption style="font-size:13px;font-weight:700;margin-top:6px">Vitória</figcaption></figure>
-      <figure style="margin:0"><img src="depo3.jpg" alt="Depoimento de Keylha" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:fill;border-radius:12px;display:block"><figcaption style="font-size:13px;font-weight:700;margin-top:6px">Keylha</figcaption></figure>
+      <figure style="margin:0;animation:flutuar 3s ease-in-out infinite alternate"><img src="depo1.jpg" alt="Depoimento de Sthefany" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:fill;border-radius:12px;display:block"><figcaption style="font-size:13px;font-weight:700;margin-top:6px">Sthefany</figcaption></figure>
+      <figure style="margin:0;animation:flutuar 3s ease-in-out .6s infinite alternate"><img src="depo2.jpg" alt="Depoimento de Vitória" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:fill;border-radius:12px;display:block"><figcaption style="font-size:13px;font-weight:700;margin-top:6px">Vitória</figcaption></figure>
+      <figure style="margin:0;animation:flutuar 3s ease-in-out 1.2s infinite alternate"><img src="depo3.jpg" alt="Depoimento de Keylha" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:fill;border-radius:12px;display:block"><figcaption style="font-size:13px;font-weight:700;margin-top:6px">Keylha</figcaption></figure>
     </div>
   </section>
 
