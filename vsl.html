@@ -63,6 +63,7 @@ fbq('track','ViewContent',{content_name:'Formula do Ouvido VSL',value:99.00,curr
     </div>
     <button class="som" id="btnSom" type="button">🔊 Ativar som</button>
     <button class="velocidade" id="btnVelocidade" type="button" aria-label="Velocidade">⏩</button><div id="menuVelocidade" style="display:none;position:absolute;bottom:58px;right:12px;background:#2b2bd6;border-radius:12px;padding:14px 16px;z-index:4;min-width:170px;text-align:left"><div style="font-weight:700;margin-bottom:10px">Velocidade</div></div>
+    <div id="retomar" style="display:none;position:absolute;inset:0;background:#05051f;z-index:5;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;text-align:center"><p style="font-size:24px;font-weight:800;line-height:1.35">Você já começou a assistir esse vídeo.</p><div id="continuarAssistindo" style="display:flex;align-items:center;gap:14px;font-size:19px;font-weight:700;cursor:pointer"><span style="width:46px;height:46px;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center">▶</span>Continuar assistindo?</div><div id="voltarInicio" style="display:flex;align-items:center;gap:14px;font-size:19px;font-weight:700;cursor:pointer"><span style="width:46px;height:46px;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center">↺</span>Voltar ao início?</div></div>
     <div class="barra"><div class="progresso" id="progresso"></div></div>
   </div>
 
@@ -100,8 +101,35 @@ fbq('track','ViewContent',{content_name:'Formula do Ouvido VSL',value:99.00,curr
   var maiorTempo = 0;
 
   var comSom = false;
+  var tempoSalvo = parseFloat(localStorage.getItem('vslTempo') || '0');
+  var retomar = document.getElementById('retomar');
   video.muted = true;
-  video.play().catch(function(){});
+  if (tempoSalvo > 10) {
+    retomar.style.display = 'flex';
+    overlay.classList.add('oculto');
+  } else {
+    video.play().catch(function(){});
+  }
+  document.getElementById('continuarAssistindo').addEventListener('click', function(){
+    retomar.style.display = 'none';
+    comSom = true;
+    video.loop = false;
+    video.muted = false;
+    video.currentTime = tempoSalvo;
+    maiorTempo = tempoSalvo;
+    if (tempoSalvo >= 90) { ctaMostrado = true; cta.classList.add('visivel'); }
+    video.play();
+  });
+  document.getElementById('voltarInicio').addEventListener('click', function(){
+    retomar.style.display = 'none';
+    localStorage.removeItem('vslTempo');
+    comSom = true;
+    video.loop = false;
+    video.muted = false;
+    video.currentTime = 0;
+    maiorTempo = 0;
+    video.play();
+  });
   overlay.addEventListener('click', function(){
     overlay.classList.add('oculto');
     comSom = true;
@@ -127,6 +155,7 @@ fbq('track','ViewContent',{content_name:'Formula do Ouvido VSL',value:99.00,curr
     a.addEventListener('click', function(){ if (window.fbq) fbq('track','InitiateCheckout',{value:99.00,currency:'BRL'}); });
   });
   video.addEventListener('timeupdate', function(){
+    if (comSom && video.currentTime > 10) localStorage.setItem('vslTempo', video.currentTime);
     if (video.currentTime > maiorTempo) maiorTempo = video.currentTime;
     if (comSom && video.duration && window.fbq) {
       var pct = video.currentTime / video.duration * 100;
@@ -143,6 +172,7 @@ fbq('track','ViewContent',{content_name:'Formula do Ouvido VSL',value:99.00,curr
     if (video.currentTime > maiorTempo + 0.5) video.currentTime = maiorTempo;
   });
 
+  video.addEventListener('ended', function(){ localStorage.removeItem('vslTempo'); });
   video.addEventListener('contextmenu', function(e){ e.preventDefault(); });
 
   var velocidades = [0.5, 0.75, 1, 1.25, 1.5, 2];
