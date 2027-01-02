@@ -21,12 +21,12 @@ fbq('track','ViewContent',{content_name:'Formula do Ouvido VSL',value:99.00,curr
   .topo p{margin-top:8px;color:#bbb;font-size:15px;line-height:1.45}
   .player-wrap{position:relative;width:min(92vw,420px);aspect-ratio:9/16;max-height:72vh;border-radius:18px;overflow:hidden;background:#111;border:1px solid rgba(212,175,55,.75);box-shadow:0 18px 50px rgba(0,0,0,.7),0 0 60px rgba(212,175,55,.28)}
   video{width:100%;height:100%;object-fit:cover;display:block}
-  .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.38);cursor:pointer;transition:opacity .25s}
+  .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(220,20,20,.55);cursor:pointer;transition:opacity .25s}
   .overlay.oculto{opacity:0;pointer-events:none}
-  .botao-play{width:84px;height:84px;border-radius:50%;background:linear-gradient(145deg,#f0d27a,#d4af37 55%,#b8941f);box-shadow:0 0 34px rgba(212,175,55,.55);display:flex;align-items:center;justify-content:center;animation:pulso 1.6s ease-in-out infinite}
-  .botao-play svg{width:36px;height:36px;fill:#000;margin-left:5px}
+  .botao-play{width:110px;height:110px;border-radius:50%;border:7px solid #fff;background:transparent;display:flex;align-items:center;justify-content:center;animation:pulso 1.6s ease-in-out infinite}
+  .botao-play svg{width:52px;height:52px;fill:#fff;margin-left:8px}
   @keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
-  .overlay span{font-weight:700;font-size:16px;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+  .overlay span{font-weight:900;font-size:24px;letter-spacing:.5px;text-shadow:0 2px 8px rgba(0,0,0,.55)}
   .barra{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.22)}
   .barra .progresso{height:100%;width:0;background:#d4af37;transition:width .25s linear}
   .som{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;display:none}
@@ -53,12 +53,12 @@ fbq('track','ViewContent',{content_name:'Formula do Ouvido VSL',value:99.00,curr
   </div>
 
   <div class="player-wrap" id="playerWrap">
-    <video id="video" src="video.mp4" poster="capa.jpg" playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>
+    <video id="video" src="video.mp4" poster="capa.jpg" playsinline autoplay muted loop preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>
     <div class="overlay" id="overlay">
       <div class="botao-play">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       </div>
-      <span>Toque para assistir</span>
+      <span>TOQUE PARA OUVIR</span>
     </div>
     <button class="som" id="btnSom" type="button">🔊 Ativar som</button>
     <div class="barra"><div class="progresso" id="progresso"></div></div>
@@ -97,9 +97,16 @@ fbq('track','ViewContent',{content_name:'Formula do Ouvido VSL',value:99.00,curr
   var btnSom = document.getElementById('btnSom');
   var maiorTempo = 0;
 
+  var comSom = false;
+  video.muted = true;
+  video.play().catch(function(){});
   overlay.addEventListener('click', function(){
     overlay.classList.add('oculto');
+    comSom = true;
+    video.loop = false;
     video.muted = false;
+    video.currentTime = 0;
+    maiorTempo = 0;
     video.play();
   });
 
@@ -112,20 +119,20 @@ fbq('track','ViewContent',{content_name:'Formula do Ouvido VSL',value:99.00,curr
   var ctaMostrado = false;
   var marcasVideo = {};
   video.addEventListener('play', function(){
-    if (!marcasVideo.play && window.fbq) { marcasVideo.play = true; fbq('trackCustom','VideoPlay'); }
+    if (comSom && !marcasVideo.play && window.fbq) { marcasVideo.play = true; fbq('trackCustom','VideoPlay'); }
   });
   document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(function(a){
     a.addEventListener('click', function(){ if (window.fbq) fbq('track','InitiateCheckout',{value:99.00,currency:'BRL'}); });
   });
   video.addEventListener('timeupdate', function(){
     if (video.currentTime > maiorTempo) maiorTempo = video.currentTime;
-    if (video.duration && window.fbq) {
+    if (comSom && video.duration && window.fbq) {
       var pct = video.currentTime / video.duration * 100;
       [25,50,75,90].forEach(function(m){
         if (pct >= m && !marcasVideo[m]) { marcasVideo[m] = true; fbq('trackCustom','Video'+m); }
       });
     }
-    if (!ctaMostrado && video.currentTime >= 90) { ctaMostrado = true; cta.classList.add('visivel'); setTimeout(function(){ cta.scrollIntoView({behavior:'smooth', block:'center'}); }, 350); }
+    if (comSom && !ctaMostrado && video.currentTime >= 90) { ctaMostrado = true; cta.classList.add('visivel'); setTimeout(function(){ cta.scrollIntoView({behavior:'smooth', block:'center'}); }, 350); }
     if (video.duration) progresso.style.width = (video.currentTime / video.duration * 100) + '%';
   });
 
