@@ -468,22 +468,24 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&
     <h2 style="margin:14px 0 8px">Violão de ouvido <span class="gold-text">não é dom</span>: é método</h2>
     
     <div style="position:relative;width:min(88vw,340px);aspect-ratio:9/16;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid rgba(212,175,55,.65);box-shadow:0 18px 50px rgba(0,0,0,.7),0 0 50px rgba(212,175,55,.22);background:#111">
-      <video id="vslVideo" src="video.mp4" poster="capa.jpg" playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block"></video>
-      <div id="vslOverlay" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.38);cursor:pointer">
-        <div style="width:76px;height:76px;border-radius:50%;background:linear-gradient(145deg,#f0d27a,#d4af37 55%,#b8941f);box-shadow:0 0 30px rgba(212,175,55,.55);display:flex;align-items:center;justify-content:center">
-          <svg viewBox="0 0 24 24" style="width:32px;height:32px;fill:#000;margin-left:4px"><path d="M8 5v14l11-7z"/></svg>
+      <video id="vslVideo" src="video.mp4" poster="capa.jpg" playsinline autoplay muted loop preload="auto" style="width:100%;height:100%;object-fit:cover;display:block"></video>
+      <div id="vslOverlay" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(220,20,20,.55);cursor:pointer">
+        <div style="width:100px;height:100px;border-radius:50%;border:7px solid #fff;display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 24 24" style="width:48px;height:48px;fill:#fff;margin-left:7px"><path d="M8 5v14l11-7z"/></svg>
         </div>
-        <span style="font-weight:700;font-size:15px;text-shadow:0 2px 8px rgba(0,0,0,.8)">Toque para assistir</span>
+        <span style="font-weight:900;font-size:22px;text-shadow:0 2px 8px rgba(0,0,0,.55)">TOQUE PARA OUVIR</span>
       </div>
+      <button id="vslVelocidade" type="button" style="position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:800;cursor:pointer;z-index:3">1x</button>
     </div>
     <p style="margin-top:16px;color:var(--muted2);font-size:15px;font-weight:700">🛡️ Garantia de 7 dias &nbsp;•&nbsp; 🔒 Pagamento seguro</p>
   </div>
 </section>
 <script>
   (function(){
-    var v=document.getElementById('vslVideo'),o=document.getElementById('vslOverlay');
-    o.addEventListener('click',function(){o.style.display='none';v.muted=false;v.play();});
-    v.addEventListener('click',function(){if(v.paused){v.play();o.style.display='none';}else{v.pause();o.style.display='flex';}});var marcas={};v.addEventListener('play',function(){if(!marcas.play&&window.fbq){marcas.play=true;fbq('trackCustom','VideoPlay');}});v.addEventListener('timeupdate',function(){if(v.duration&&window.fbq){var pct=v.currentTime/v.duration*100;[25,50,75,90].forEach(function(m){if(pct>=m&&!marcas[m]){marcas[m]=true;fbq('trackCustom','Video'+m);}});}});
+    var v=document.getElementById('vslVideo'),o=document.getElementById('vslOverlay'),comSom=false;v.muted=true;v.play().catch(function(){});
+    o.addEventListener('click',function(){o.style.display='none';comSom=true;v.loop=false;v.muted=false;v.currentTime=0;v.play();});
+    var velocidades=[0.5,0.75,1,1.25,1.5,2],iv=2,bv=document.getElementById('vslVelocidade');bv.addEventListener('click',function(e){e.stopPropagation();iv=(iv+1)%velocidades.length;v.playbackRate=velocidades[iv];bv.textContent=velocidades[iv].toString().replace('.',',')+'x';});
+    v.addEventListener('click',function(){if(v.paused){v.play();o.style.display='none';}else{v.pause();o.style.display='flex';}});var marcas={};v.addEventListener('play',function(){if(comSom&&!marcas.play&&window.fbq){marcas.play=true;fbq('trackCustom','VideoPlay');}});v.addEventListener('timeupdate',function(){if(comSom&&v.duration&&window.fbq){var pct=v.currentTime/v.duration*100;[25,50,75,90].forEach(function(m){if(pct>=m&&!marcas[m]){marcas[m]=true;fbq('trackCustom','Video'+m);}});}});
   })();
 </script>
 
