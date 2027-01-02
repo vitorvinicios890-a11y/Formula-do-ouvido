@@ -21,7 +21,7 @@ fbq('track','ViewContent',{content_name:'Formula do Ouvido VSL',value:99.00,curr
   .topo p{margin-top:8px;color:#bbb;font-size:15px;line-height:1.45}
   .player-wrap{position:relative;width:min(92vw,420px);aspect-ratio:9/16;max-height:72vh;border-radius:18px;overflow:hidden;background:#111;border:1px solid rgba(212,175,55,.75);box-shadow:0 18px 50px rgba(0,0,0,.7),0 0 60px rgba(212,175,55,.28)}
   video{width:100%;height:100%;object-fit:cover;display:block}
-  .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(220,20,20,.55);cursor:pointer;transition:opacity .25s}
+  .overlay{position:absolute;left:7%;right:7%;top:50%;transform:translateY(-50%);aspect-ratio:1/1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(235,25,25,.88);border-radius:22px;cursor:pointer;transition:opacity .25s;z-index:2}
   .overlay.oculto{opacity:0;pointer-events:none}
   .botao-play{width:110px;height:110px;border-radius:50%;border:7px solid #fff;background:transparent;display:flex;align-items:center;justify-content:center;animation:pulso 1.6s ease-in-out infinite}
   .botao-play svg{width:52px;height:52px;fill:#fff;margin-left:8px}
@@ -29,7 +29,7 @@ fbq('track','ViewContent',{content_name:'Formula do Ouvido VSL',value:99.00,curr
   .overlay span{font-weight:900;font-size:24px;letter-spacing:.5px;text-shadow:0 2px 8px rgba(0,0,0,.55)}
   .barra{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.22)}
   .barra .progresso{height:100%;width:0;background:#d4af37;transition:width .25s linear}
-  .velocidade{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:800;cursor:pointer;z-index:3}
+  .velocidade{position:absolute;bottom:14px;right:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:800;cursor:pointer;z-index:3}
   .som{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;display:none}
   .cta{margin-top:20px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .6s,transform .6s,visibility .6s;width:min(92vw,420px);text-align:center}
   .cta a{display:block;background:#22c55e;color:#04150a;text-decoration:none;font-weight:900;font-size:19px;padding:18px 16px;border-radius:14px;box-shadow:0 10px 28px rgba(34,197,94,.35);animation:pulso 1.8s ease-in-out infinite}
@@ -62,7 +62,7 @@ fbq('track','ViewContent',{content_name:'Formula do Ouvido VSL',value:99.00,curr
       <span>TOQUE PARA OUVIR</span>
     </div>
     <button class="som" id="btnSom" type="button">🔊 Ativar som</button>
-    <button class="velocidade" id="btnVelocidade" type="button">1x</button>
+    <button class="velocidade" id="btnVelocidade" type="button" aria-label="Velocidade">⏩</button><div id="menuVelocidade" style="display:none;position:absolute;bottom:58px;right:12px;background:#2b2bd6;border-radius:12px;padding:14px 16px;z-index:4;min-width:170px;text-align:left"><div style="font-weight:700;margin-bottom:10px">Velocidade</div></div>
     <div class="barra"><div class="progresso" id="progresso"></div></div>
   </div>
 
@@ -148,11 +148,31 @@ fbq('track','ViewContent',{content_name:'Formula do Ouvido VSL',value:99.00,curr
   var velocidades = [0.5, 0.75, 1, 1.25, 1.5, 2];
   var indiceVelocidade = 2;
   var btnVelocidade = document.getElementById('btnVelocidade');
+  var menuVelocidade = document.getElementById('menuVelocidade');
+  velocidades.forEach(function(vel, i){
+    var item = document.createElement('div');
+    item.textContent = vel === 1 ? 'Normal' : vel.toString().replace('.', ',') + 'x';
+    item.style.cssText = 'padding:9px 0;cursor:pointer;display:flex;justify-content:space-between';
+    item.addEventListener('click', function(e){
+      e.stopPropagation();
+      indiceVelocidade = i;
+      video.playbackRate = vel;
+      menuVelocidade.style.display = 'none';
+      atualizarMenuVelocidade();
+    });
+    menuVelocidade.appendChild(item);
+  });
+  function atualizarMenuVelocidade(){
+    Array.prototype.forEach.call(menuVelocidade.children, function(item, i){
+      if (i === 0) return;
+      var base = velocidades[i-1] === 1 ? 'Normal' : velocidades[i-1].toString().replace('.', ',') + 'x';
+      item.innerHTML = '<span>' + base + '</span>' + (i-1 === indiceVelocidade ? '<span>✓</span>' : '');
+    });
+  }
+  atualizarMenuVelocidade();
   btnVelocidade.addEventListener('click', function(e){
     e.stopPropagation();
-    indiceVelocidade = (indiceVelocidade + 1) % velocidades.length;
-    video.playbackRate = velocidades[indiceVelocidade];
-    btnVelocidade.textContent = velocidades[indiceVelocidade].toString().replace('.', ',') + 'x';
+    menuVelocidade.style.display = menuVelocidade.style.display === 'none' ? 'block' : 'none';
   });
 
   btnSom.addEventListener('click', function(e){
